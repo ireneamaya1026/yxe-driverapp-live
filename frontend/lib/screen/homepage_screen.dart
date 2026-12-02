@@ -135,17 +135,17 @@ class HomePage extends ConsumerWidget {
                             ],
                           ),
                           const SizedBox(height: 12),
-                          TextField(
-                            decoration: InputDecoration(
-                                hintText: 'Search',
-                                hintStyle: AppTextStyles.caption.copyWith(color: Colors.black, fontWeight: FontWeight.w500),
-                                prefixIcon: const Icon(Icons.search),
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(8.0),
-                                  borderSide: const BorderSide(color: mainColor),
-                                ),
-                              ),
-                          ),
+                          // TextField(
+                          //   decoration: InputDecoration(
+                          //       hintText: 'Search',
+                          //       hintStyle: AppTextStyles.caption.copyWith(color: Colors.black, fontWeight: FontWeight.w500),
+                          //       prefixIcon: const Icon(Icons.search),
+                          //       border: OutlineInputBorder(
+                          //         borderRadius: BorderRadius.circular(8.0),
+                          //         borderSide: const BorderSide(color: mainColor),
+                          //       ),
+                          //     ),
+                          // ),
                         ],
                       ),
                     ),

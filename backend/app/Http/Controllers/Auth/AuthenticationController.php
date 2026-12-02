@@ -26,9 +26,6 @@ use Ripcord\Ripcord;
 class AuthenticationController extends Controller
 {
 
-    protected $db = 'yxe-odoo-yxe-live-production-18245399';
-    protected $url = "https://yxe-odoo-yxe-live.odoo.com/jsonrpc";
-
     public function getOdooUsers()
     {
         // Fetch all users
@@ -77,10 +74,10 @@ class AuthenticationController extends Controller
         $password = $credentials['password']; // Odoo password
        
 
-        $url = $this->url;
-        $db = $this->db;
-       
-        
+        $url = $this->odooUrl . "/jsonrpc";
+        $db = $this->odooDb;
+
+             
         $jsonrequest = [
             "jsonrpc" => "2.0",
             "method" => "call",
@@ -124,8 +121,8 @@ class AuthenticationController extends Controller
 
     public function getUser($username,$uid, $odooPassword)
     {
-        $url = $this->url;
-        $db = $this->db;
+        $url = $this->odooUrl . "/jsonrpc";
+        $db = $this->odooDb;
 
         Log::info("🔍 Searching for Odoo user with email: $username");
         
@@ -291,8 +288,8 @@ class AuthenticationController extends Controller
     public function login(Request $request){
         $credentials = $request->only('email', 'password');
         $odooPassword = $credentials['password'];
-        $url = $this->url;
-        $db = $this->db;
+        $url = $this->odooUrl . "/jsonrpc";
+        $db = $this->odooDb;
         
         //Check authentication
         $uid = $this->authenticateOdooUser($credentials);
@@ -384,7 +381,6 @@ class AuthenticationController extends Controller
             'message' => 'User authenticated successfully',
             'user' => $user,
             'uid' => $uid,
-            'password' => $odooPassword,
             'mobile' => $mobile,
             'phone' => $phone,
             'license_number' => $licenseNumber,
